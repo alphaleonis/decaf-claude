@@ -229,12 +229,22 @@ Then emit a final report:
 - the open-questions item: its id and the count per kind. Do not list the questions here; the
   item holds them, and a report that repeats them is how they got missed before.
 
-Leave the **merge-to-main / push** decision and **"which plan next"** to the human. End the
-report with one bold line, the last thing in it:
+Leave the **merge-to-main / push** decision and **"which plan next"** to the human. When an item
+was filed, end the report with this block, a horizontal rule above and below the bold line and the
+question as the very last line, so the person's terminal flags that the run waits for an answer:
 
-> **N open questions need your answer: run `/decaf-plan:resolve-open-questions <item id>`.**
+```markdown
+---
 
-or, when nothing was filed, **No open questions.** Done.
+**N open questions need your answer: run `/decaf-plan:resolve-open-questions <item id>`.**
+
+---
+
+Do you want me to run `/decaf-plan:resolve-open-questions <item id>` now?
+```
+
+Write it as plain Markdown, not inside a code block, so it renders. If they say yes, invoke that
+skill with the item id. When nothing was filed, end with the bold line **No open questions.** Done.
 
 ## Escalation — the only non-completion exit
 
